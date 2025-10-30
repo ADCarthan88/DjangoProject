@@ -1,18 +1,18 @@
-from pathlib import Path<mference-tracker>ark marker-index=5 reference-tracker>ferenceference-tracker>e-tracker>
+from pathlib import Path
 from decouple import config
-import struclog
+import structlog
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
-SECRET_KEY = config('SECRET_KEY', default='dev-key-charker-inrker-index=4 reference-tracker>dex=3 reference-tracker>ange-in-production')
-DEBUG = config('DEBUG', default=True, cast=>erindex=1 reference-tracker>-index=0 reference-tracker>bool)
-ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1').split('.')
+SECRET_KEY = config('SECRET_KEY', default='dev-key-change-in-production')
+DEBUG = config('DEBUG', default=True, cast=bool)
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1').split(',')
 
-DJANGO APPS = [
+DJANGO_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
-    django.contrib.sessions',
+    'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
 ]
@@ -40,14 +40,33 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.message.middleware.MessageMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'core.middleware.StructuredLoggingMiddleware',
 ]
 
 ROOT_URLCONF = 'swe_showcase.urls'
 WSGI_APPLICATION = 'swe_showcase.wsgi.application'
-ASGI_application = 'Sswe_showcase.asgi.application'
+ASGI_APPLICATION = 'swe_showcase.asgi.application'
+
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [],
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.debug',
+                'django.template.context_processors.request',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
+            ],
+        },
+    },
+]
+
+# Custom User Model
+AUTH_USER_MODEL = 'users.User'
 
 DATABASES = {
     'default': {
@@ -56,18 +75,18 @@ DATABASES = {
         'USER': config('DB_USER', default='postgres'),
         'PASSWORD': config('DB_PASSWORD', default='password'),
         'HOST': config('DB_HOST', default='localhost'),
-        'PORT': config('DB_PORT', default='5432',)
+        'PORT': config('DB_PORT', default='5432'),
     }
 }
 
 CACHES = {
     'default': {
-        'BACKEND': 'django_redis.cache.RedisCache',"
-        'LOCATION': config('REDIS_URL', default='redis://127.0.0.1:6379/1'),"
+        'BACKEND': 'django_redis.cache.RedisCache',
+        'LOCATION': config('REDIS_URL', default='redis://127.0.0.1:6379/1'),
         'OPTIONS': {
             'CLIENT_CLASS': 'django_redis.client.DefaultClient',
-         }
-                  }
+        }
+    }
 }
 
 CHANNEL_LAYERS = {
